@@ -3,30 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dataset — Deteksi Mobil YOLOv8n</title>
+<title>Dataset · Deteksi Mobil YOLOv8n</title>
+<meta name="description" content="Vehicle Body Style Dataset (CompCars, CC BY 4.0): sumber, 12 kelas gaya bodi, split 70/20/10, distribusi kelas, dan diagram sistem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="dataset">
 
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
+
 <header class="site-header">
   <div class="nav-wrap">
-    <div class="brand">Deteksi Mobil <span>YOLOv8n</span></div>
-    <nav class="nav-links">
+    <a class="brand" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 8V4a1 1 0 0 1 1-1h4M16 3h4a1 1 0 0 1 1 1v4M21 16v4a1 1 0 0 1-1 1h-4M8 21H4a1 1 0 0 1-1-1v-4" fill="none" stroke="#ff6b1a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="3.2" fill="none" stroke="#ff6b1a" stroke-width="2"/>
+      </svg>
+      Deteksi Mobil <span class="brand-model">YOLOv8n</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav class="nav-links" id="nav-menu" aria-label="Navigasi utama">
       <a href="index.html">Beranda</a>
       <a href="evaluation.html">Evaluasi</a>
       <a href="training.html">Training</a>
-      <a href="dataset.html" class="active">Dataset</a>
+      <a href="dataset.html" class="active" aria-current="page">Dataset</a>
       <a href="demo.html">Demo</a>
     </nav>
   </div>
 </header>
 
-<main class="container">
+<main id="main" class="container">
 
-  <section class="section">
-    <h2>Sumber & Lisensi</h2>
-    <div class="grid grid-2">
-      <div class="card">
+  <section class="page-head">
+    <p class="eyebrow">DATASET · 9.999 CITRA · 12 KELAS</p>
+    <h1>Dataset &amp; Pembagian Data</h1>
+    <p class="lead">
+      Sumber dan lisensi dataset, daftar gaya bodi, rasio split 70/20/10,
+      distribusi kelas, contoh anotasi, serta diagram alur dan arsitektur.
+    </p>
+  </section>
+
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">01</span>
+      <h2>Sumber &amp; Lisensi</h2>
+    </div>
+    <div class="grid split-uneven">
+      <div class="panel">
         <h3>Vehicle Body Style Dataset</h3>
         <p>
           Dataset deteksi objek 12 gaya bodi kendaraan yang dipublikasikan di Roboflow Universe,
@@ -38,80 +70,105 @@
           <li><strong>Jumlah kotak = jumlah citra:</strong> 9.999 objek dalam 9.999 citra</li>
           <li><strong>Resolusi rata-rata:</strong> ±546 × 819 piksel (dinaikkan ke 640×640 saat training)</li>
         </ul>
-        <p style="margin-bottom:0" class="sub">
-          Setiap kotak diperiksa ulang terhadap aspek rasio citra —
+        <p style="margin-bottom:0;color:var(--muted);font-size:.92rem">
+          Setiap kotak diperiksa ulang terhadap aspek rasio citra:
           <strong>0 kesalahan format</strong> pada seluruh split (verifikasi otomatis).
         </p>
       </div>
-      <div class="card">
+      <div class="panel accent-top">
         <h3>12 Kelas Gaya Bodi</h3>
-        <p>
-          Convertible · Crossover · Fastback · Hardtop Convertible ·
-          <span class="badge amber">HATCHBACK ★</span> · MPV · Minibus · Pickup Truck ·
-          SUV · Sedan · Sports · Wagon
-        </p>
+        <ul class="chip-row">
+          <li class="chip">Convertible</li>
+          <li class="chip">Crossover</li>
+          <li class="chip">Fastback</li>
+          <li class="chip">Hardtop Convertible</li>
+          <li class="chip focus">Hatchback ★</li>
+          <li class="chip">MPV</li>
+          <li class="chip">Minibus</li>
+          <li class="chip">Pickup Truck</li>
+          <li class="chip">SUV</li>
+          <li class="chip">Sedan</li>
+          <li class="chip">Sports</li>
+          <li class="chip">Wagon</li>
+        </ul>
         <p class="note warn" style="margin-bottom:0">
-          Hatchback adalah <strong>kelas fokus</strong> tugas (Topik 10) — namun model dilatih
+          Hatchback adalah <strong>kelas fokus</strong> tugas (Topik 10), namun model dilatih
           penuh pada 12 kelas agar konteks antar-kelas (kemiripan siluet) ikut dipelajari.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <h2>Pembagian Data (70 / 20 / 10)</h2>
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">02</span>
+      <h2>Pembagian Data (70 / 20 / 10)</h2>
+    </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Split</th><th class="num">Citra</th><th class="num">Kotak</th><th class="num">Hatchback</th><th>Kegunaan</th></tr></thead>
         <tbody>
           <tr><td>Train</td><td class="num">7.014</td><td class="num">7.014</td><td class="num">590</td><td>Pelatihan bobot</td></tr>
-          <tr><td>Valid</td><td class="num">1.999</td><td class="num">1.999</td><td class="num">166</td><td>Early-stopping & pemilihan epoch</td></tr>
+          <tr><td>Valid</td><td class="num">1.999</td><td class="num">1.999</td><td class="num">166</td><td>Early-stopping &amp; pemilihan epoch</td></tr>
           <tr><td>Test</td><td class="num">987</td><td class="num">987</td><td class="num">81</td><td>Evaluasi final (sekali pakai)</td></tr>
-          <tr style="font-weight:700"><td>Total</td><td class="num">9.999</td><td class="num">9.999</td><td class="num">837</td><td>—</td></tr>
+          <tr class="total-row"><td>Total</td><td class="num">9.999</td><td class="num">9.999</td><td class="num">837</td><td>·</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note" style="margin-top:16px">
+    <p class="note" style="margin-top:16px">
       <strong>Anti-leakage:</strong> pembagian dilakukan per-citra oleh penyedia dataset
-      (bukan per-kotak), sehingga tidak ada citra yang muncul di dua split sekaligus —
+      (bukan per-kotak), sehingga tidak ada citra yang muncul di dua split sekaligus,
       diverifikasi ulang dengan pencocokan nama file train/valid/test (0 duplikat).
-    </div>
+    </p>
   </section>
 
-  <section class="section">
-    <h2>Distribusi Kelas</h2>
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">03</span>
+      <h2>Distribusi Kelas</h2>
+    </div>
     <figure>
-      <img src="assets/img/distribusi_kelas.png" alt="Distribusi kelas pada tiap split" loading="lazy">
-      <figcaption>Gambar 3.1 — Jumlah citra per gaya bodi pada train (biru), valid (jingga), test (hijau)</figcaption>
+      <img src="assets/img/distribusi_kelas.png" width="1650" height="720" loading="lazy"
+           alt="Grafik batang jumlah citra per gaya bodi pada split train, valid, dan test">
+      <figcaption>Gambar 3.1 · Jumlah citra per gaya bodi pada train (biru), valid (jingga), test (hijau)</figcaption>
     </figure>
-    <div class="note" style="margin-top:16px">
-      Distribusi relatif seimbang antar kelas — <strong>Hatchback</strong> berada di posisi
+    <p class="note" style="margin-top:16px">
+      Distribusi relatif seimbang antar kelas: <strong>Hatchback</strong> berada di posisi
       menengah (590 citra train), sehingga kinerjanya yang rendah bukan akibat kekurangan data,
       melainkan <strong>tingkat kemiripan visual</strong> dengan gaya bodi lain.
-    </div>
+    </p>
   </section>
 
-  <section class="section">
-    <h2>Contoh Citra dengan Kotak Label</h2>
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">04</span>
+      <h2>Contoh Citra dengan Kotak Label</h2>
+    </div>
     <figure>
-      <img src="assets/img/samples_bbox.png" alt="Contoh citra berlabel" loading="lazy">
-      <figcaption>Gambar 3.2 — Sampel citra test dengan kotak pembatas (dibuat ulang secara programatik dari label asli)</figcaption>
+      <img src="assets/img/samples_bbox.png" width="1760" height="1320" loading="lazy"
+           alt="Sampel citra test dengan kotak pembatas dari label asli">
+      <figcaption>Gambar 3.2 · Sampel citra test dengan kotak pembatas (dibuat ulang secara programatik dari label asli)</figcaption>
     </figure>
   </section>
 
-  <section class="section">
-    <h2>Alur & Arsitektur (Diagram Sendiri)</h2>
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">05</span>
+      <h2>Alur &amp; Arsitektur (Diagram Sendiri)</h2>
+    </div>
     <div class="grid grid-2">
       <figure>
-        <img src="assets/img/diagram_alur_sistem.png" alt="Diagram alur sistem" loading="lazy">
-        <figcaption>Gambar 4.2 — Alur sistem end-to-end: data → augmentasi → YOLOv8n → NMS → metrik</figcaption>
+        <img src="assets/img/diagram_alur_sistem.png" width="1275" height="1755" loading="lazy"
+             alt="Diagram alur sistem end-to-end dari data sampai metrik">
+        <figcaption>Gambar 4.2 · Alur sistem end-to-end: data → augmentasi → YOLOv8n → NMS → metrik</figcaption>
       </figure>
       <figure>
-        <img src="assets/img/diagram_arsitektur_yolov8.png" alt="Arsitektur YOLOv8n" loading="lazy">
-        <figcaption>Gambar 4.3 — Arsitektur YOLOv8n (Backbone–Neck–Head) dan ukuran tensor per tahap</figcaption>
+        <img src="assets/img/diagram_arsitektur_yolov8.png" width="1710" height="1064" loading="lazy"
+             alt="Diagram arsitektur YOLOv8n backbone, neck, head dengan ukuran tensor">
+        <figcaption>Gambar 4.3 · Arsitektur YOLOv8n (Backbone–Neck–Head) dan ukuran tensor per tahap</figcaption>
       </figure>
     </div>
-    <p class="sub" style="margin-top:12px;color:var(--muted);font-size:.88rem">
+    <p style="margin-top:14px;color:var(--muted);font-size:.88rem;margin-bottom:0">
       Kedua diagram dibuat sendiri (bukan cuplikan pihak lain), sesuai ketentuan tugas.
     </p>
   </section>
@@ -119,8 +176,10 @@
 </main>
 
 <footer class="site-footer">
-  Tugas Kecerdasan Buatan TIF701 · Topik 10 · Deteksi Objek Kendaraan · Model: YOLOv8n (Ultralytics) ·
-  Dataset: Vehicle Body Style (CC BY 4.0)
+  <div class="footer-wrap">
+    <p class="footer-brand">Deteksi Mobil <span>· YOLOv8n</span></p>
+    <p>Tugas Kecerdasan Buatan TIF701 · Topik 10 · Deteksi Objek Kendaraan · Model: YOLOv8n (Ultralytics) · Dataset: Vehicle Body Style (CC BY 4.0)</p>
+  </div>
 </footer>
 
 </body>

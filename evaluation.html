@@ -3,19 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evaluasi — Deteksi Mobil YOLOv8n</title>
+<title>Evaluasi · Deteksi Mobil YOLOv8n</title>
+<meta name="description" content="Evaluasi YOLOv8n pada test set 987 citra: metrik overall, per kelas, confusion matrix, dan kurva PR/F1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 <script src="assets/js/charts.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="evaluation">
 
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
+
 <header class="site-header">
   <div class="nav-wrap">
-    <div class="brand">Deteksi Mobil <span>YOLOv8n</span></div>
-    <nav class="nav-links">
+    <a class="brand" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 8V4a1 1 0 0 1 1-1h4M16 3h4a1 1 0 0 1 1 1v4M21 16v4a1 1 0 0 1-1 1h-4M8 21H4a1 1 0 0 1-1-1v-4" fill="none" stroke="#ff6b1a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="3.2" fill="none" stroke="#ff6b1a" stroke-width="2"/>
+      </svg>
+      Deteksi Mobil <span class="brand-model">YOLOv8n</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav class="nav-links" id="nav-menu" aria-label="Navigasi utama">
       <a href="index.html">Beranda</a>
-      <a href="evaluation.html" class="active">Evaluasi</a>
+      <a href="evaluation.html" class="active" aria-current="page">Evaluasi</a>
       <a href="training.html">Training</a>
       <a href="dataset.html">Dataset</a>
       <a href="demo.html">Demo</a>
@@ -23,12 +43,25 @@
   </div>
 </header>
 
-<main class="container">
+<main id="main" class="container">
 
-  <section class="section">
-    <h2>Metrik Keseluruhan — Test Set (987 citra)</h2>
+  <section class="page-head">
+    <p class="eyebrow">EVALUASI · TEST SET 987 CITRA</p>
+    <h1>Hasil Evaluasi Model</h1>
+    <p class="lead">
+      Metrik deteksi model utama (YOLOv8n pra-latih) dan baseline (dari nol) pada test split,
+      rincian per 12 gaya bodi, confusion matrix, serta kurva evaluasi.
+    </p>
+  </section>
+
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">01</span>
+      <h2>Metrik Keseluruhan</h2>
+    </div>
     <div class="table-wrap">
       <table>
+        <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Metrik keseluruhan kedua model pada test set</caption>
         <thead>
           <tr><th>Model</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">mAP@0.5</th><th class="num">mAP@0.5:0.95</th></tr>
         </thead>
@@ -44,8 +77,11 @@
     </p>
   </section>
 
-  <section class="section">
-    <h2>Metrik per Kelas (12 Gaya Bodi)</h2>
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">02</span>
+      <h2>Metrik per Kelas (12 Gaya Bodi)</h2>
+    </div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -58,37 +94,42 @@
     </div>
 
     <div class="grid grid-2" style="margin-top:22px">
-      <div class="card">
+      <div class="panel chart-panel">
         <h3>mAP@0.5 per Kelas</h3>
-        <div class="chart-box"><canvas id="chart-perclass-map"></canvas></div>
+        <p class="chart-note">ORANYE = KELAS FOKUS HATCHBACK</p>
+        <div class="chart-box"><canvas id="chart-perclass-map" aria-label="Grafik batang mAP@0.5 per kelas gaya bodi" role="img"></canvas></div>
       </div>
-      <div class="card">
+      <div class="panel chart-panel">
         <h3>Recall per Kelas</h3>
-        <div class="chart-box"><canvas id="chart-perclass-recall"></canvas></div>
+        <p class="chart-note">ORANYE = KELAS FOKUS HATCHBACK</p>
+        <div class="chart-box"><canvas id="chart-perclass-recall" aria-label="Grafik batang recall per kelas gaya bodi" role="img"></canvas></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <h2>Analisis Kesalahan — Kelas Fokus Hatchback</h2>
-    <div class="grid grid-2">
-      <div class="card amber">
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">03</span>
+      <h2>Analisis Kesalahan · Kelas Fokus Hatchback</h2>
+    </div>
+    <div class="grid split-uneven">
+      <div class="panel accent-top">
         <h3>Kinerja Hatchback</h3>
         <p>
-          Hatchback memperoleh <strong>Precision 0,686</strong> dan <strong>Recall 0,593</strong> —
+          Hatchback memperoleh <strong>Precision 0,686</strong> dan <strong>Recall 0,593</strong>,
           nilai recall terendah dari seluruh kelas. Artinya ±41% citra Hatchback di test set
           terlewat atau salah klasifikasi.
         </p>
-        <p style="margin-bottom:0">
+        <p>
           Penyebab utama: kemiripan siluet dengan <strong>Wagon</strong> (recall 0,976),
-          <strong>Fastback</strong>, dan <strong>Crossover</strong> — perbedaannya terletak pada
+          <strong>Fastback</strong>, dan <strong>Crossover</strong>, perbedaannya terletak pada
           kemiringan bagian belakang (rear roofline) dan panjang atap, yang sulit dibedakan
           pada resolusi 640×640.
         </p>
       </div>
-      <div class="card">
+      <div class="panel">
         <h3>Perbandingan Kelas Terlemah</h3>
-        <div class="table-wrap" style="box-shadow:none">
+        <div class="table-wrap">
           <table>
             <thead><tr><th>Kelas</th><th class="num">Recall</th><th class="num">mAP@0.5</th></tr></thead>
             <tbody>
@@ -100,70 +141,105 @@
             </tbody>
           </table>
         </div>
-        <p class="sub" style="margin-top:10px;color:var(--muted);font-size:.87rem">
-          Kelas terkuat: Pickup Truck (mAP@0.5 = 0,998) dan Minibus (0,957) — memiliki
-          proporsi & bentuk bodi paling khas.
+        <p style="margin-top:12px;margin-bottom:0;color:var(--muted);font-size:.87rem">
+          Kelas terkuat: Pickup Truck (mAP@0.5 = 0,998) dan Minibus (0,957), memiliki
+          proporsi &amp; bentuk bodi paling khas.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <h2>Confusion Matrix (Test Set)</h2>
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">04</span>
+      <h2>Confusion Matrix (Test Set)</h2>
+    </div>
     <div class="grid grid-2">
       <figure>
-        <img src="assets/img/confusion_matrix.png" alt="Confusion matrix absolut" loading="lazy">
-        <figcaption>Gambar 5.1 — Confusion matrix absolut (diagonal = prediksi benar)</figcaption>
+        <img src="assets/img/confusion_matrix.png" width="3000" height="2250" loading="lazy"
+             alt="Confusion matrix absolut pada test set, diagonal menunjukkan prediksi benar">
+        <figcaption>Gambar 5.1 · Confusion matrix absolut (diagonal = prediksi benar)</figcaption>
       </figure>
       <figure>
-        <img src="assets/img/confusion_matrix_normalized.png" alt="Confusion matrix ternormalisasi" loading="lazy">
-        <figcaption>Gambar 5.2 — Confusion matrix ternormalisasi per kelas (baris = kelas sebenarnya)</figcaption>
+        <img src="assets/img/confusion_matrix_normalized.png" width="3000" height="2250" loading="lazy"
+             alt="Confusion matrix ternormalisasi per kelas, baris = kelas sebenarnya">
+        <figcaption>Gambar 5.2 · Confusion matrix ternormalisasi per kelas (baris = kelas sebenarnya)</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section">
-    <h2>Kurva Evaluasi</h2>
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">05</span>
+      <h2>Kurva Evaluasi</h2>
+    </div>
     <div class="grid grid-2">
       <figure>
-        <img src="assets/img/curve_pr.png" alt="Kurva Precision-Recall" loading="lazy">
-        <figcaption>Gambar 5.3 — Kurva Precision–Recall (garis tebal = rata-rata mAP)</figcaption>
+        <img src="assets/img/curve_pr.png" width="2250" height="1500" loading="lazy"
+             alt="Kurva Precision-Recall per kelas dengan garis tebal rata-rata mAP">
+        <figcaption>Gambar 5.3 · Kurva Precision–Recall (garis tebal = rata-rata mAP)</figcaption>
       </figure>
       <figure>
-        <img src="assets/img/curve_f1.png" alt="Kurva F1" loading="lazy">
-        <figcaption>Gambar 5.4 — Kurva F1 terhadap confidence per kelas</figcaption>
+        <img src="assets/img/curve_f1.png" width="2250" height="1500" loading="lazy"
+             alt="Kurva F1 terhadap confidence untuk tiap kelas">
+        <figcaption>Gambar 5.4 · Kurva F1 terhadap confidence per kelas</figcaption>
       </figure>
       <figure>
-        <img src="assets/img/curve_p.png" alt="Kurva Precision vs confidence" loading="lazy">
-        <figcaption>Gambar 5.5 — Precision terhadap confidence</figcaption>
+        <img src="assets/img/curve_p.png" width="2250" height="1500" loading="lazy"
+             alt="Kurva Precision terhadap confidence untuk tiap kelas">
+        <figcaption>Gambar 5.5 · Precision terhadap confidence</figcaption>
       </figure>
       <figure>
-        <img src="assets/img/curve_r.png" alt="Kurva Recall vs confidence" loading="lazy">
-        <figcaption>Gambar 5.6 — Recall terhadap confidence</figcaption>
+        <img src="assets/img/curve_r.png" width="2250" height="1500" loading="lazy"
+             alt="Kurva Recall terhadap confidence untuk tiap kelas">
+        <figcaption>Gambar 5.6 · Recall terhadap confidence</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section">
-    <h2>Contoh Hasil Deteksi</h2>
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">06</span>
+      <h2>Contoh Hasil Deteksi</h2>
+    </div>
     <div class="sample-grid">
-      <figure><img src="assets/img/pred_test_1.jpg" alt="Contoh deteksi 1" loading="lazy"><figcaption>Contoh 1</figcaption></figure>
-      <figure><img src="assets/img/pred_test_2.jpg" alt="Contoh deteksi 2" loading="lazy"><figcaption>Contoh 2</figcaption></figure>
-      <figure><img src="assets/img/pred_test_3.jpg" alt="Contoh deteksi 3" loading="lazy"><figcaption>Contoh 3</figcaption></figure>
-      <figure><img src="assets/img/pred_test_4.jpg" alt="Contoh deteksi 4" loading="lazy"><figcaption>Contoh 4</figcaption></figure>
-      <figure><img src="assets/img/pred_test_5.jpg" alt="Contoh deteksi 5" loading="lazy"><figcaption>Contoh 5</figcaption></figure>
-      <figure><img src="assets/img/pred_test_6.jpg" alt="Contoh deteksi 6" loading="lazy"><figcaption>Contoh 6</figcaption></figure>
+      <figure>
+        <img src="assets/img/pred_test_1.jpg" width="640" height="640" loading="lazy" alt="Contoh deteksi 1: mobil dengan kotak prediksi YOLOv8n">
+        <figcaption><span class="sample-tag">TEST · 01</span>Contoh 1</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/pred_test_2.jpg" width="640" height="640" loading="lazy" alt="Contoh deteksi 2: mobil dengan kotak prediksi YOLOv8n">
+        <figcaption><span class="sample-tag">TEST · 02</span>Contoh 2</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/pred_test_3.jpg" width="640" height="640" loading="lazy" alt="Contoh deteksi 3: mobil dengan kotak prediksi YOLOv8n">
+        <figcaption><span class="sample-tag">TEST · 03</span>Contoh 3</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/pred_test_4.jpg" width="640" height="640" loading="lazy" alt="Contoh deteksi 4: mobil dengan kotak prediksi YOLOv8n">
+        <figcaption><span class="sample-tag">TEST · 04</span>Contoh 4</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/pred_test_5.jpg" width="640" height="640" loading="lazy" alt="Contoh deteksi 5: mobil dengan kotak prediksi YOLOv8n">
+        <figcaption><span class="sample-tag">TEST · 05</span>Contoh 5</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/pred_test_6.jpg" width="640" height="640" loading="lazy" alt="Contoh deteksi 6: mobil dengan kotak prediksi YOLOv8n">
+        <figcaption><span class="sample-tag">TEST · 06</span>Contoh 6</figcaption>
+      </figure>
     </div>
-    <p class="sub" style="margin-top:12px;color:var(--muted);font-size:.88rem">
-      Prediksi pada 6 citra acak dari test split dengan confidence ≥ 0,30 — kotak berwarna per kelas.
+    <p style="margin-top:14px;color:var(--muted);font-size:.88rem;margin-bottom:0">
+      Prediksi pada 6 citra acak dari test split dengan confidence ≥ 0,30, kotak berwarna per kelas.
     </p>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  Tugas Kecerdasan Buatan TIF701 · Topik 10 · Deteksi Objek Kendaraan · Model: YOLOv8n (Ultralytics) ·
-  Dataset: Vehicle Body Style (CC BY 4.0)
+  <div class="footer-wrap">
+    <p class="footer-brand">Deteksi Mobil <span>· YOLOv8n</span></p>
+    <p>Tugas Kecerdasan Buatan TIF701 · Topik 10 · Deteksi Objek Kendaraan · Model: YOLOv8n (Ultralytics) · Dataset: Vehicle Body Style (CC BY 4.0)</p>
+  </div>
 </footer>
 
 </body>

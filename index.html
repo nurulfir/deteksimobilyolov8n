@@ -3,19 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beranda — Deteksi & Klasifikasi Gaya Bodi Kendaraan (YOLOv8n)</title>
-<meta name="description" content="Dashboard hasil deteksi objek kendaraan YOLOv8n — Tugas Kecerdasan Buatan TIF701 Topik 10. Fokus kelas Hatchback.">
+<title>Beranda · Deteksi & Klasifikasi Gaya Bodi Kendaraan (YOLOv8n)</title>
+<meta name="description" content="Dashboard hasil deteksi objek kendaraan YOLOv8n: Tugas Kecerdasan Buatan TIF701 Topik 10. Fokus kelas Hatchback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 <script src="assets/js/charts.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="home">
 
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
+
 <header class="site-header">
   <div class="nav-wrap">
-    <div class="brand">Deteksi Mobil <span>YOLOv8n</span></div>
-    <nav class="nav-links">
-      <a href="index.html" class="active">Beranda</a>
+    <a class="brand" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 8V4a1 1 0 0 1 1-1h4M16 3h4a1 1 0 0 1 1 1v4M21 16v4a1 1 0 0 1-1 1h-4M8 21H4a1 1 0 0 1-1-1v-4" fill="none" stroke="#ff6b1a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="3.2" fill="none" stroke="#ff6b1a" stroke-width="2"/>
+      </svg>
+      Deteksi Mobil <span class="brand-model">YOLOv8n</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav class="nav-links" id="nav-menu" aria-label="Navigasi utama">
+      <a href="index.html" class="active" aria-current="page">Beranda</a>
       <a href="evaluation.html">Evaluasi</a>
       <a href="training.html">Training</a>
       <a href="dataset.html">Dataset</a>
@@ -24,50 +43,98 @@
   </div>
 </header>
 
-<main class="container">
+<main id="main" class="container">
 
   <section class="hero">
-    <span class="tag">TOPIK 10 · TIF701 · KECERDASAN BUATAN</span>
-    <h1>Deteksi Objek & Klasifikasi Gaya Bodi Kendaraan</h1>
-    <p>
-      Pelatihan <strong>YOLOv8n</strong> pada Vehicle Body Style Dataset (basis CompCars, lisensi CC BY 4.0)
-      untuk mendeteksi mobil sekaligus mengklasifikasikan 12 gaya bodi — dengan fokus analisis pada kelas
-      <strong>Hatchback</strong>. Membandingkan model pra-latih (transfer learning) terhadap baseline
-      dilatih dari awal (<em>from scratch</em>), diverifikasi pada test split 987 citra.
-    </p>
-    <div class="btn-row">
-      <a class="btn" href="demo.html">Coba Demo Inferensi</a>
-      <a class="btn ghost" href="evaluation.html">Lihat Hasil Evaluasi</a>
-      <a class="btn ghost" href="training.html">Kurva Training</a>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>Hasil Utama (Test Set — 987 Citra)</h2>
-    <div class="grid grid-4" id="home-metrics">
-      <div class="card metric-card"><div class="label">Precision</div><div class="value" id="m-precision">—</div><div class="sub">YOLOv8n pra-latih</div></div>
-      <div class="card metric-card"><div class="label">Recall</div><div class="value" id="m-recall">—</div><div class="sub">YOLOv8n pra-latih</div></div>
-      <div class="card metric-card"><div class="label">mAP@0.5</div><div class="value" id="m-map50">—</div><div class="sub">YOLOv8n pra-latih</div></div>
-      <div class="card metric-card"><div class="label">mAP@0.5:0.95</div><div class="value" id="m-map5095">—</div><div class="sub">YOLOv8n pra-latih</div></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>Transfer Learning vs From Scratch</h2>
-    <div class="grid grid-2">
-      <div class="card">
-        <div class="chart-box"><canvas id="chart-compare"></canvas></div>
+    <div class="hero-copy">
+      <p class="eyebrow">TOPIK 10 · TIF701 · KECERDASAN BUATAN</p>
+      <h1>Deteksi Objek &amp; Klasifikasi Gaya Bodi Kendaraan</h1>
+      <p class="lead">
+        Pelatihan <strong>YOLOv8n</strong> pada Vehicle Body Style Dataset (basis CompCars, lisensi CC BY 4.0)
+        untuk mendeteksi mobil sekaligus mengklasifikasikan 12 gaya bodi, dengan fokus analisis pada kelas
+        <strong>Hatchback</strong>. Membandingkan model pra-latih (transfer learning) terhadap baseline
+        dilatih dari awal (<em>from scratch</em>), diverifikasi pada test split 987 citra.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="demo.html">Jalankan demo di browser</a>
+        <a class="btn ghost" href="evaluation.html">Lihat metrik evaluasi</a>
       </div>
-      <div class="card">
+      <p class="hero-alt"><a href="training.html">Lihat kurva training 50 epoch</a></p>
+      <ul class="hero-meta">
+        <li><strong>12</strong> gaya bodi</li>
+        <li><strong>9.999</strong> citra</li>
+        <li><strong>50</strong> epoch</li>
+        <li><strong>987</strong> citra test</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <figure class="det-frame">
+        <span class="cnr tl" aria-hidden="true"></span>
+        <span class="cnr tr" aria-hidden="true"></span>
+        <span class="cnr bl" aria-hidden="true"></span>
+        <span class="cnr br" aria-hidden="true"></span>
+        <div class="det-media">
+          <img src="assets/img/pred_test_5.jpg" width="640" height="640" fetchpriority="high"
+               alt="Contoh prediksi asli YOLOv8n: mobil hatchback perak dengan kotak deteksi berlabel Hatchback 0.79">
+          <span class="hud-chip">YOLOv8n · 640×640 · test split</span>
+        </div>
+        <figcaption class="det-caption">
+          Output asli model pada test split: kotak pembatas dan label kelas dihasilkan YOLOv8n, bukan simulasi.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">01</span>
+      <h2>Hasil Utama (Test Set · 987 Citra)</h2>
+    </div>
+    <div class="metrics" id="home-metrics">
+      <div class="metric featured">
+        <span class="metric-label">mAP@0.5</span>
+        <span class="metric-value" id="m-map50">…</span>
+        <span class="metric-note">Model utama (pra-latih COCO) · test set</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Precision</span>
+        <span class="metric-value" id="m-precision">…</span>
+        <span class="metric-note">YOLOv8n pra-latih</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Recall</span>
+        <span class="metric-value" id="m-recall">…</span>
+        <span class="metric-note">YOLOv8n pra-latih</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">mAP@0.5:0.95</span>
+        <span class="metric-value" id="m-map5095">…</span>
+        <span class="metric-note">YOLOv8n pra-latih</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">02</span>
+      <h2>Transfer Learning vs From Scratch</h2>
+    </div>
+    <div class="grid split-uneven">
+      <div class="panel chart-panel">
+        <h3>Perbandingan Metrik Test Set</h3>
+        <p class="chart-note">PRA-LATIH (COCO) vs DARI NOL · SKALA 0–1</p>
+        <div class="chart-box"><canvas id="chart-compare" aria-label="Grafik batang perbandingan metrik model pra-latih dan dari nol" role="img"></canvas></div>
+      </div>
+      <div class="panel accent-top">
         <h3>Analisis Singkat</h3>
         <p>
           Model pra-latih pada bobot COCO mencapai <strong>mAP@0.5 = 0,885</strong>, sedangkan model
-          yang dilatih dari nol hanya <strong>0,768</strong> — selisih <strong>+11,7 poin</strong>.
+          yang dilatih dari nol hanya <strong>0,768</strong>, selisih <strong>+11,7 poin</strong>.
           Peningkatan terbesar terjadi pada precision (+10,7 poin) dan recall (+10,2 poin),
           membuktikan transfer learning sangat efektif dengan data terbatas (7.014 citra train).
         </p>
-        <p style="margin-bottom:0">
-          Kelas <strong>Hatchback</strong> (fokus tugas) meraih mAP@0.5 = 0,716 dengan recall 0,593 —
+        <p>
+          Kelas <strong>Hatchback</strong> (fokus tugas) meraih mAP@0.5 = 0,716 dengan recall 0,593,
           kelas tersulit di antara 12 kelas, sebagian besar akibat kemiripan visual dengan
           Wagon, Fastback, dan Crossover. Analisis lengkap di
           <a href="evaluation.html">halaman Evaluasi</a>.
@@ -76,39 +143,59 @@
     </div>
   </section>
 
-  <section class="section">
-    <h2>Konfigurasi Ringkas</h2>
-    <div class="grid grid-4">
-      <div class="card"><div class="label">Arsitektur</div><div class="value" style="font-size:1.25rem">YOLOv8n</div><div class="sub">3,14 juta parameter · 8,7 GFLOPs</div></div>
-      <div class="card"><div class="label">Epoch</div><div class="value">50</div><div class="sub">batch 16 · imgsz 640 · SGD</div></div>
-      <div class="card"><div class="label">Dataset</div><div class="value">9.999</div><div class="sub">7.014 / 1.999 / 987 (70/20/10)</div></div>
-      <div class="card"><div class="label">Kelas</div><div class="value">12</div><div class="sub">1 fokus: Hatchback ★</div></div>
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">03</span>
+      <h2>Konfigurasi Ringkas</h2>
+    </div>
+    <div class="panel">
+      <dl class="spec">
+        <div class="spec-row">
+          <dt>Arsitektur</dt>
+          <dd>YOLOv8n <span class="spec-sub">3,14 juta parameter · 8,7 GFLOPs</span></dd>
+        </div>
+        <div class="spec-row">
+          <dt>Epoch</dt>
+          <dd>50 <span class="spec-sub">batch 16 · imgsz 640 · SGD</span></dd>
+        </div>
+        <div class="spec-row">
+          <dt>Dataset</dt>
+          <dd>9.999 <span class="spec-sub">7.014 / 1.999 / 987 (70/20/10)</span></dd>
+        </div>
+        <div class="spec-row">
+          <dt>Kelas</dt>
+          <dd>12 <span class="spec-sub">1 fokus: Hatchback ★</span></dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <section class="section">
-    <h2>Konten Laporan</h2>
+  <section class="section" data-reveal>
+    <div class="section-head">
+      <span class="section-index">04</span>
+      <h2>Konten Laporan</h2>
+    </div>
     <div class="grid grid-2">
-      <div class="card">
+      <div class="panel">
         <h3>Delapan Bagian Wajib</h3>
-        <ul class="clean">
-          <li>1 — Pendahuluan</li>
-          <li>2 — Persamaan Masalah (YOLOv8n + IoU + NMS)</li>
-          <li>3 — Mekanisme & Penyelesaian Masalah</li>
-          <li>4 — Desain Model, Perhitungan, dan Analisis (arsitektur, hyperparameter)</li>
-          <li>5 — Hasil dan Pembahasan (evaluasi, grafik, analisis kesalahan)</li>
-          <li>6 — Kesimpulan</li>
-          <li>7 — Daftar Pustaka</li>
-          <li>8 — Kontribusi Anggota Kelompok</li>
-        </ul>
+        <ol class="toc">
+          <li>Pendahuluan</li>
+          <li>Persamaan Masalah (YOLOv8n + IoU + NMS)</li>
+          <li>Mekanisme &amp; Penyelesaian Masalah</li>
+          <li>Desain Model, Perhitungan, dan Analisis (arsitektur, hyperparameter)</li>
+          <li>Hasil dan Pembahasan (evaluasi, grafik, analisis kesalahan)</li>
+          <li>Kesimpulan</li>
+          <li>Daftar Pustaka</li>
+          <li>Kontribusi Anggota Kelompok</li>
+        </ol>
       </div>
-      <div class="card">
+      <div class="panel steel-top">
         <h3>Tautan Cepat</h3>
         <ul class="clean">
-          <li><a href="evaluation.html">Evaluasi lengkap</a> — tabel per kelas, confusion matrix, kurva PR/F1</li>
-          <li><a href="training.html">Proses training</a> — konfigurasi, loss & kurva mAP per epoch</li>
-          <li><a href="dataset.html">Dataset</a> — sumber, split, distribusi kelas & kotak pembatas</li>
-          <li><a href="demo.html">Demo inferensi</a> — jalankan YOLOv8n langsung di browser (ONNX Runtime Web)</li>
+          <li><a href="evaluation.html">Evaluasi lengkap</a>: tabel per kelas, confusion matrix, kurva PR/F1</li>
+          <li><a href="training.html">Proses training</a>: konfigurasi, loss &amp; kurva mAP per epoch</li>
+          <li><a href="dataset.html">Dataset</a>: sumber, split, distribusi kelas &amp; kotak pembatas</li>
+          <li><a href="demo.html">Demo inferensi</a>: jalankan YOLOv8n langsung di browser (ONNX Runtime Web)</li>
         </ul>
       </div>
     </div>
@@ -117,8 +204,10 @@
 </main>
 
 <footer class="site-footer">
-  Tugas Kecerdasan Buatan TIF701 · Topik 10 · Deteksi Objek Kendaraan · Model: YOLOv8n (Ultralytics) ·
-  Dataset: Vehicle Body Style (CC BY 4.0)
+  <div class="footer-wrap">
+    <p class="footer-brand">Deteksi Mobil <span>· YOLOv8n</span></p>
+    <p>Tugas Kecerdasan Buatan TIF701 · Topik 10 · Deteksi Objek Kendaraan · Model: YOLOv8n (Ultralytics) · Dataset: Vehicle Body Style (CC BY 4.0)</p>
+  </div>
 </footer>
 
 </body>

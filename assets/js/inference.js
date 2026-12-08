@@ -1,4 +1,4 @@
-/* inference.js — inferensi YOLOv8n ONNX di browser via ONNX Runtime Web (WASM) */
+/* inference.js: inferensi YOLOv8n ONNX di browser via ONNX Runtime Web (WASM) */
 (function () {
   "use strict";
 
@@ -162,7 +162,7 @@
 
     dets.forEach((d) => {
       const focus = classes[d.cls] === focusName;
-      const color = focus ? "#d97706" : COLORS[d.cls % COLORS.length];
+      const color = focus ? "#ff6b1a" : COLORS[d.cls % COLORS.length];
       ctx.lineWidth = focus ? lw + 1.5 : lw;
       ctx.strokeStyle = color;
       ctx.strokeRect(d.x1, d.y1, d.x2 - d.x1, d.y2 - d.y1);

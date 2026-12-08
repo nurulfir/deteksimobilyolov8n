@@ -3,75 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Demo Inferensi — Deteksi Mobil YOLOv8n</title>
-<meta name="description" content="Demo inferensi YOLOv8n langsung di browser dengan ONNX Runtime Web — deteksi 12 gaya bodi kendaraan, fokus Hatchback.">
+<title>Demo Inferensi · Deteksi Mobil YOLOv8n</title>
+<meta name="description" content="Demo inferensi YOLOv8n langsung di browser dengan ONNX Runtime Web: deteksi 12 gaya bodi kendaraan, fokus Hatchback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.3/dist/ort.min.js" defer></script>
 <script src="assets/js/inference.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="demo">
 
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
+
 <header class="site-header">
   <div class="nav-wrap">
-    <div class="brand">Deteksi Mobil <span>YOLOv8n</span></div>
-    <nav class="nav-links">
+    <a class="brand" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 8V4a1 1 0 0 1 1-1h4M16 3h4a1 1 0 0 1 1 1v4M21 16v4a1 1 0 0 1-1 1h-4M8 21H4a1 1 0 0 1-1-1v-4" fill="none" stroke="#ff6b1a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="3.2" fill="none" stroke="#ff6b1a" stroke-width="2"/>
+      </svg>
+      Deteksi Mobil <span class="brand-model">YOLOv8n</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav class="nav-links" id="nav-menu" aria-label="Navigasi utama">
       <a href="index.html">Beranda</a>
       <a href="evaluation.html">Evaluasi</a>
       <a href="training.html">Training</a>
       <a href="dataset.html">Dataset</a>
-      <a href="demo.html" class="active">Demo</a>
+      <a href="demo.html" class="active" aria-current="page">Demo</a>
     </nav>
   </div>
 </header>
 
-<main class="container">
+<main id="main" class="container">
 
-  <section class="section">
-    <h2>Demo Inferensi di Browser</h2>
-    <p class="note">
+  <section class="page-head">
+    <p class="eyebrow">DEMO · ONNX RUNTIME WEB · WASM</p>
+    <h1>Demo Inferensi di Browser</h1>
+    <p class="lead">
       Model <strong>YOLOv8n hasil training</strong> diekspor ke format <span class="kbd">ONNX</span>
-      dan dijalankan sepenuhnya di browser Anda memakai <strong>ONNX Runtime Web (WebAssembly)</strong> —
-      tanpa server, tanpa unggah gambar ke mana pun (privasi terjaga). Muat pertama ±12 MB.
+      dan dijalankan sepenuhnya di browser Anda memakai <strong>ONNX Runtime Web (WebAssembly)</strong>:
+      tanpa server, tanpa unggah gambar ke mana pun (privasi terjaga). Muat pertama ±12 MB.
     </p>
   </section>
 
-  <section class="section demo-grid">
-    <div class="card">
-      <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Unggah gambar">
-        <strong>Seret & letakkan gambar di sini</strong>
-        atau klik untuk memilih file · JPG / PNG / WebP
+  <section class="section demo-grid" data-reveal>
+    <div class="panel">
+      <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Unggah gambar untuk deteksi">
+        <strong>Seret &amp; letakkan gambar di sini</strong>
+        <span class="drop-hint">atau klik untuk memilih file · JPG / PNG / WebP</span>
         <input type="file" id="file-input" accept="image/*" hidden>
       </div>
 
       <div class="range-row">
         <label for="conf-range">Confidence</label>
         <input type="range" id="conf-range" min="0.05" max="0.9" step="0.05" value="0.3">
-        <output id="conf-val">0.30</output>
+        <output id="conf-val" for="conf-range">0.30</output>
       </div>
 
       <div class="canvas-holder">
-        <canvas id="canvas"></canvas>
+        <canvas id="canvas" width="640" height="640" aria-label="Hasil deteksi YOLOv8n pada gambar yang diproses" role="img"></canvas>
       </div>
 
-      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap">
+      <div class="action-row">
         <button class="btn small" id="btn-sample-1" type="button">Contoh 1</button>
         <button class="btn small" id="btn-sample-2" type="button">Contoh 2</button>
         <button class="btn small" id="btn-sample-3" type="button">Contoh 3</button>
-        <button class="btn small ghost-demo" id="btn-clear" type="button" style="background:#eef1f6;color:#17202e">Bersihkan</button>
+        <button class="btn small ghost" id="btn-clear" type="button">Bersihkan</button>
       </div>
 
-      <p class="status" id="status">Menyiapkan model…</p>
+      <p class="status" id="status" role="status" aria-live="polite">Menyiapkan model…</p>
     </div>
 
-    <div>
-      <div class="card" style="margin-bottom:18px">
-        <h3 style="margin-bottom:8px">Hasil Deteksi</h3>
+    <div class="demo-side">
+      <div class="panel accent-top">
+        <h3>Hasil Deteksi</h3>
         <ul class="detection-list" id="detections">
           <li style="color:var(--muted); border-style:dashed">Belum ada gambar diproses</li>
         </ul>
       </div>
 
-      <div class="card">
+      <div class="panel">
         <h3>Informasi Model</h3>
         <table>
           <tbody>
@@ -84,8 +104,8 @@
             <tr><td>Runtime</td><td>ONNX Runtime Web · WASM</td></tr>
           </tbody>
         </table>
-        <p class="sub" style="margin-top:10px; color:var(--muted); font-size:.86rem; margin-bottom:0">
-          Kelas fokus <span class="badge amber">HATCHBACK</span> ditandai warna kuning.
+        <p style="margin-top:12px; color:var(--muted); font-size:.87rem; margin-bottom:0">
+          Kelas fokus <span class="badge">Hatchback</span> ditandai warna oranye.
           Metrik test set: mAP@0.5 = 0,885 (rincian di <a href="evaluation.html">Evaluasi</a>).
         </p>
       </div>
@@ -95,8 +115,10 @@
 </main>
 
 <footer class="site-footer">
-  Tugas Kecerdasan Buatan TIF701 · Topik 10 · Deteksi Objek Kendaraan · Model: YOLOv8n (Ultralytics) ·
-  Dataset: Vehicle Body Style (CC BY 4.0)
+  <div class="footer-wrap">
+    <p class="footer-brand">Deteksi Mobil <span>· YOLOv8n</span></p>
+    <p>Tugas Kecerdasan Buatan TIF701 · Topik 10 · Deteksi Objek Kendaraan · Model: YOLOv8n (Ultralytics) · Dataset: Vehicle Body Style (CC BY 4.0)</p>
+  </div>
 </footer>
 
 </body>

@@ -1,15 +1,22 @@
-/* charts.js — memuat data/*.json lalu merender tabel & grafik per halaman */
+/* charts.js: memuat data/*.json lalu merender tabel & grafik per halaman */
 (function () {
   "use strict";
 
   const page = document.body.dataset.page;
   const COLOR = {
-    accent: "#2563eb", amber: "#d97706", green: "#059669", red: "#dc2626",
-    gray: "#94a3b8", navy: "#14213d", teal: "#0d9488", violet: "#7c3aed",
+    accent: "#ff6b1a", steel: "#4c9be8", gray: "#8a94a6",
+    ink: "#e9edf4", muted: "#98a2b3",
+    grid: "rgba(255,255,255,.07)", border: "rgba(255,255,255,.14)",
   };
 
+  if (window.Chart) {
+    Chart.defaults.font.family = "'Inter','Segoe UI',system-ui,sans-serif";
+    Chart.defaults.color = COLOR.muted;
+    Chart.defaults.borderColor = COLOR.grid;
+  }
+
   function fmt(v) {
-    if (v === undefined || v === null) return "—";
+    if (v === undefined || v === null) return "…";
     return Number(v).toLocaleString("id-ID", { minimumFractionDigits: 3, maximumFractionDigits: 4 });
   }
 
@@ -31,13 +38,35 @@
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { labels: { boxWidth: 14, font: { size: 12 } } },
-        title: title ? { display: true, text: title, font: { size: 13 } } : undefined,
-        tooltip: { callbacks: { label: (c) => " " + c.dataset.label + ": " + fmt(c.parsed.y) } },
+        legend: {
+          labels: {
+            boxWidth: 14, font: { size: 12 },
+            color: COLOR.ink, usePointStyle: false,
+          },
+        },
+        title: title ? { display: true, text: title, font: { size: 13 }, color: COLOR.ink } : undefined,
+        tooltip: {
+          backgroundColor: "#1a2131",
+          borderColor: COLOR.border,
+          borderWidth: 1,
+          titleColor: COLOR.ink,
+          bodyColor: "#c3cbd9",
+          padding: 10,
+          callbacks: { label: (c) => " " + c.dataset.label + ": " + fmt(c.parsed.y) },
+        },
       },
       scales: {
-        x: { ticks: { maxRotation: 60, font: { size: 11 } } },
-        y: { beginAtZero: true, ticks: { font: { size: 11 }, callback: (v) => fmt(v) } },
+        x: {
+          ticks: { maxRotation: 60, font: { size: 11 }, color: COLOR.muted },
+          grid: { color: COLOR.grid },
+          border: { color: COLOR.border },
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { font: { size: 11 }, color: COLOR.muted, callback: (v) => fmt(v) },
+          grid: { color: COLOR.grid },
+          border: { color: COLOR.border },
+        },
       },
     };
   }
@@ -70,8 +99,17 @@
         ...baseOpts(),
         indexAxis: "y",
         scales: {
-          x: { beginAtZero: true, max: 1, ticks: { callback: (v) => v.toFixed(2) } },
-          y: { ticks: { font: { size: 12 } } },
+          x: {
+            beginAtZero: true, max: 1,
+            ticks: { callback: (v) => v.toFixed(2), color: COLOR.muted },
+            grid: { color: COLOR.grid },
+            border: { color: COLOR.border },
+          },
+          y: {
+            ticks: { font: { size: 12 }, color: COLOR.ink },
+            grid: { color: COLOR.grid },
+            border: { color: COLOR.border },
+          },
         },
       },
     });
@@ -114,24 +152,28 @@
     });
 
     const labels = per.map((c) => c.class);
-    const colors = per.map((c) => (c.focus ? COLOR.amber : COLOR.accent));
-    const mk = (key, label, color) => new Chart(document.getElementById(key), {
-      type: "bar",
-      data: {
-        labels,
-        datasets: [{ label, data: per.map((c) => c[key]), backgroundColor: color, borderRadius: 5 }],
-      },
-      options: {
-        ...baseOpts(),
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => " " + label + ": " + fmt(c.parsed.y) } } },
-        scales: {
-          x: { ticks: { autoSkip: false, maxRotation: 70, font: { size: 10 } } },
-          y: { beginAtZero: true, max: 1, ticks: { callback: (v) => v.toFixed(2) } },
+    const mk = (key, label, color) => {
+      const opts = baseOpts();
+      opts.plugins.legend.display = false;
+      opts.plugins.tooltip.callbacks = { label: (c) => " " + label + ": " + fmt(c.parsed.y) };
+      opts.scales.x.ticks = { autoSkip: false, maxRotation: 70, font: { size: 10 }, color: COLOR.muted };
+      opts.scales.x.grid = { color: COLOR.grid };
+      opts.scales.x.border = { color: COLOR.border };
+      opts.scales.y.max = 1;
+      opts.scales.y.ticks = { callback: (v) => v.toFixed(2), color: COLOR.muted };
+      opts.scales.y.grid = { color: COLOR.grid };
+      opts.scales.y.border = { color: COLOR.border };
+      return new Chart(document.getElementById(key), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{ label, data: per.map((c) => c[key]), backgroundColor: color, borderRadius: 5 }],
         },
-      },
-    });
-    mk("chart-perclass-map", "mAP@0.5", colors);
-    mk("chart-perclass-recall", "Recall", per.map((c) => (c.focus ? COLOR.amber : COLOR.green)));
+        options: opts,
+      });
+    };
+    mk("chart-perclass-map", "mAP@0.5", per.map((c) => (c.focus ? COLOR.accent : COLOR.steel)));
+    mk("chart-perclass-recall", "Recall", per.map((c) => (c.focus ? COLOR.accent : COLOR.steel)));
   }
 
   async function initTraining() {
@@ -142,40 +184,54 @@
       label, data, borderColor: color, backgroundColor: color,
       borderWidth: 2, pointRadius: 0, tension: .25, borderDash: dashed ? [6, 4] : undefined,
     });
+    const lineOpts = (max) => {
+      const o = baseOpts();
+      o.scales.x.ticks = { maxTicksLimit: 11, color: COLOR.muted };
+      o.scales.x.grid = { color: COLOR.grid };
+      o.scales.x.border = { color: COLOR.border };
+      o.scales.y.grid = { color: COLOR.grid };
+      o.scales.y.border = { color: COLOR.border };
+      o.scales.y.ticks = { color: COLOR.muted, callback: (v) => fmt(v) };
+      if (max) {
+        o.scales.y.max = max;
+        o.scales.y.ticks = { color: COLOR.muted, callback: (v) => v.toFixed(2) };
+      }
+      return o;
+    };
 
     new Chart(document.getElementById("chart-loss"), {
       type: "line",
       data: { labels, datasets: [
         line("Train box", ep.map((e) => e.train_box), COLOR.accent),
         line("Val box", ep.map((e) => e.val_box), COLOR.accent, true),
-        line("Train cls", ep.map((e) => e.train_cls), COLOR.amber),
-        line("Val cls", ep.map((e) => e.val_cls), COLOR.amber, true),
+        line("Train cls", ep.map((e) => e.train_cls), COLOR.steel),
+        line("Val cls", ep.map((e) => e.val_cls), COLOR.steel, true),
       ] },
-      options: { ...baseOpts(), scales: { x: { ticks: { maxTicksLimit: 11 } }, y: { beginAtZero: true, ticks: { callback: (v) => fmt(v) } } } },
+      options: lineOpts(0),
     });
 
     new Chart(document.getElementById("chart-map"), {
       type: "line",
       data: { labels, datasets: [
-        line("mAP@0.5", ep.map((e) => e.map50), COLOR.green),
-        line("mAP@0.5:0.95", ep.map((e) => e.map5095), COLOR.teal),
+        line("mAP@0.5", ep.map((e) => e.map50), COLOR.accent),
+        line("mAP@0.5:0.95", ep.map((e) => e.map5095), COLOR.steel),
       ] },
-      options: { ...baseOpts(), scales: { x: { ticks: { maxTicksLimit: 11 } }, y: { beginAtZero: true, max: 1, ticks: { callback: (v) => v.toFixed(2) } } } },
+      options: lineOpts(1),
     });
 
     new Chart(document.getElementById("chart-pr"), {
       type: "line",
       data: { labels, datasets: [
-        line("Precision", ep.map((e) => e.precision), COLOR.violet),
-        line("Recall", ep.map((e) => e.recall), COLOR.red),
+        line("Precision", ep.map((e) => e.precision), COLOR.accent),
+        line("Recall", ep.map((e) => e.recall), COLOR.steel),
       ] },
-      options: { ...baseOpts(), scales: { x: { ticks: { maxTicksLimit: 11 } }, y: { beginAtZero: true, max: 1, ticks: { callback: (v) => v.toFixed(2) } } } },
+      options: lineOpts(1),
     });
 
     new Chart(document.getElementById("chart-lr"), {
       type: "line",
-      data: { labels, datasets: [line("lr/pg0", ep.map((e) => +(e.lr0 ?? e.lr_pg0 ?? 0)), COLOR.navy)] },
-      options: { ...baseOpts(), scales: { x: { ticks: { maxTicksLimit: 11 } }, y: { beginAtZero: true } } },
+      data: { labels, datasets: [line("lr/pg0", ep.map((e) => +(e.lr0 ?? e.lr_pg0 ?? 0)), COLOR.gray)] },
+      options: lineOpts(0),
     });
 
     const top = [...ep].sort((a, b) => b.map5095 - a.map5095).slice(0, 8);
@@ -204,6 +260,17 @@
       document.querySelectorAll("tbody").forEach((t) => {
         if (t.textContent.includes("Memuat")) t.innerHTML = "<tr><td>Gagal memuat data: " + err.message + "</td></tr>";
       });
+      document.querySelectorAll(".metric-value").forEach((n) => {
+        if (n.textContent.trim() === "…") n.textContent = "n/a";
+      });
+      const main = document.querySelector("main");
+      if (main && !document.querySelector(".load-error")) {
+        const p = document.createElement("p");
+        p.className = "note warn load-error";
+        p.setAttribute("role", "alert");
+        p.textContent = "Data metrik gagal dimuat: " + err.message;
+        main.prepend(p);
+      }
     });
   }
 })();

@@ -1,0 +1,18 @@
+{
+  "classes": [
+    "Convertible",
+    "Crossover",
+    "Fastback",
+    "Hardtop Convertible",
+    "Hatchback",
+    "MPV",
+    "Minibus",
+    "Pickup Truck",
+    "SUV",
+    "Sedan",
+    "Sports",
+    "Wagon"
+  ],
+  "focus": "Hatchback",
+  "focus_index": 4
+}

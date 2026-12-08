@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi — Deteksi Mobil YOLOv8n</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</head>
+<body data-page="evaluation">
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <div class="brand">Deteksi Mobil <span>YOLOv8n</span></div>
+    <nav class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="evaluation.html" class="active">Evaluasi</a>
+      <a href="training.html">Training</a>
+      <a href="dataset.html">Dataset</a>
+      <a href="demo.html">Demo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="section">
+    <h2>Metrik Keseluruhan — Test Set (987 citra)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Model</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">mAP@0.5</th><th class="num">mAP@0.5:0.95</th></tr>
+        </thead>
+        <tbody id="table-overall">
+          <tr><td colspan="5">Memuat data…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:16px">
+      Evaluasi dilakukan <strong>sekali</strong> pada test split yang tidak pernah dipakai untuk pelatihan
+      maupun pemilihan epoch (validation dipakai untuk early-stopping/pemilihan <span class="kbd">best.pt</span>),
+      sesuai aturan tugas: <em>test set dilarang digunakan untuk tuning</em>.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Metrik per Kelas (12 Gaya Bodi)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Kelas</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">mAP@0.5</th><th class="num">mAP@0.5:0.95</th></tr>
+        </thead>
+        <tbody id="table-perclass">
+          <tr><td colspan="5">Memuat data…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:22px">
+      <div class="card">
+        <h3>mAP@0.5 per Kelas</h3>
+        <div class="chart-box"><canvas id="chart-perclass-map"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Recall per Kelas</h3>
+        <div class="chart-box"><canvas id="chart-perclass-recall"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Analisis Kesalahan — Kelas Fokus Hatchback</h2>
+    <div class="grid grid-2">
+      <div class="card amber">
+        <h3>Kinerja Hatchback</h3>
+        <p>
+          Hatchback memperoleh <strong>Precision 0,686</strong> dan <strong>Recall 0,593</strong> —
+          nilai recall terendah dari seluruh kelas. Artinya ±41% citra Hatchback di test set
+          terlewat atau salah klasifikasi.
+        </p>
+        <p style="margin-bottom:0">
+          Penyebab utama: kemiripan siluet dengan <strong>Wagon</strong> (recall 0,976),
+          <strong>Fastback</strong>, dan <strong>Crossover</strong> — perbedaannya terletak pada
+          kemiringan bagian belakang (rear roofline) dan panjang atap, yang sulit dibedakan
+          pada resolusi 640×640.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Perbandingan Kelas Terlemah</h3>
+        <div class="table-wrap" style="box-shadow:none">
+          <table>
+            <thead><tr><th>Kelas</th><th class="num">Recall</th><th class="num">mAP@0.5</th></tr></thead>
+            <tbody>
+              <tr class="focus-row"><td>Hatchback</td><td class="num">0,593</td><td class="num">0,716</td></tr>
+              <tr><td>Sedan</td><td class="num">0,724</td><td class="num">0,760</td></tr>
+              <tr><td>Fastback</td><td class="num">0,783</td><td class="num">0,857</td></tr>
+              <tr><td>Sports</td><td class="num">0,812</td><td class="num">0,856</td></tr>
+              <tr><td>Wagon (banding)</td><td class="num">0,976</td><td class="num">0,960</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sub" style="margin-top:10px;color:var(--muted);font-size:.87rem">
+          Kelas terkuat: Pickup Truck (mAP@0.5 = 0,998) dan Minibus (0,957) — memiliki
+          proporsi & bentuk bodi paling khas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Confusion Matrix (Test Set)</h2>
+    <div class="grid grid-2">
+      <figure>
+        <img src="assets/img/confusion_matrix.png" alt="Confusion matrix absolut" loading="lazy">
+        <figcaption>Gambar 5.1 — Confusion matrix absolut (diagonal = prediksi benar)</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/confusion_matrix_normalized.png" alt="Confusion matrix ternormalisasi" loading="lazy">
+        <figcaption>Gambar 5.2 — Confusion matrix ternormalisasi per kelas (baris = kelas sebenarnya)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Kurva Evaluasi</h2>
+    <div class="grid grid-2">
+      <figure>
+        <img src="assets/img/curve_pr.png" alt="Kurva Precision-Recall" loading="lazy">
+        <figcaption>Gambar 5.3 — Kurva Precision–Recall (garis tebal = rata-rata mAP)</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/curve_f1.png" alt="Kurva F1" loading="lazy">
+        <figcaption>Gambar 5.4 — Kurva F1 terhadap confidence per kelas</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/curve_p.png" alt="Kurva Precision vs confidence" loading="lazy">
+        <figcaption>Gambar 5.5 — Precision terhadap confidence</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/curve_r.png" alt="Kurva Recall vs confidence" loading="lazy">
+        <figcaption>Gambar 5.6 — Recall terhadap confidence</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Contoh Hasil Deteksi</h2>
+    <div class="sample-grid">
+      <figure><img src="assets/img/pred_test_1.jpg" alt="Contoh deteksi 1" loading="lazy"><figcaption>Contoh 1</figcaption></figure>
+      <figure><img src="assets/img/pred_test_2.jpg" alt="Contoh deteksi 2" loading="lazy"><figcaption>Contoh 2</figcaption></figure>
+      <figure><img src="assets/img/pred_test_3.jpg" alt="Contoh deteksi 3" loading="lazy"><figcaption>Contoh 3</figcaption></figure>
+      <figure><img src="assets/img/pred_test_4.jpg" alt="Contoh deteksi 4" loading="lazy"><figcaption>Contoh 4</figcaption></figure>
+      <figure><img src="assets/img/pred_test_5.jpg" alt="Contoh deteksi 5" loading="lazy"><figcaption>Contoh 5</figcaption></figure>
+      <figure><img src="assets/img/pred_test_6.jpg" alt="Contoh deteksi 6" loading="lazy"><figcaption>Contoh 6</figcaption></figure>
+    </div>
+    <p class="sub" style="margin-top:12px;color:var(--muted);font-size:.88rem">
+      Prediksi pada 6 citra acak dari test split dengan confidence ≥ 0,30 — kotak berwarna per kelas.
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Tugas Kecerdasan Buatan TIF701 · Topik 10 · Deteksi Objek Kendaraan · Model: YOLOv8n (Ultralytics) ·
+  Dataset: Vehicle Body Style (CC BY 4.0)
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dataset — Deteksi Mobil YOLOv8n</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dataset">
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <div class="brand">Deteksi Mobil <span>YOLOv8n</span></div>
+    <nav class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="evaluation.html">Evaluasi</a>
+      <a href="training.html">Training</a>
+      <a href="dataset.html" class="active">Dataset</a>
+      <a href="demo.html">Demo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="section">
+    <h2>Sumber & Lisensi</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Vehicle Body Style Dataset</h3>
+        <p>
+          Dataset deteksi objek 12 gaya bodi kendaraan yang dipublikasikan di Roboflow Universe,
+          dibangun dari basis data <strong>CompCars</strong> (Comprehensive Cars).
+        </p>
+        <ul class="clean">
+          <li><strong>Lisensi:</strong> CC BY 4.0 (bebas dipakai dengan atribusi)</li>
+          <li><strong>Format:</strong> YOLOv8 (satu kotak pembatas per citra)</li>
+          <li><strong>Jumlah kotak = jumlah citra:</strong> 9.999 objek dalam 9.999 citra</li>
+          <li><strong>Resolusi rata-rata:</strong> ±546 × 819 piksel (dinaikkan ke 640×640 saat training)</li>
+        </ul>
+        <p style="margin-bottom:0" class="sub">
+          Setiap kotak diperiksa ulang terhadap aspek rasio citra —
+          <strong>0 kesalahan format</strong> pada seluruh split (verifikasi otomatis).
+        </p>
+      </div>
+      <div class="card">
+        <h3>12 Kelas Gaya Bodi</h3>
+        <p>
+          Convertible · Crossover · Fastback · Hardtop Convertible ·
+          <span class="badge amber">HATCHBACK ★</span> · MPV · Minibus · Pickup Truck ·
+          SUV · Sedan · Sports · Wagon
+        </p>
+        <p class="note warn" style="margin-bottom:0">
+          Hatchback adalah <strong>kelas fokus</strong> tugas (Topik 10) — namun model dilatih
+          penuh pada 12 kelas agar konteks antar-kelas (kemiripan siluet) ikut dipelajari.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Pembagian Data (70 / 20 / 10)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Split</th><th class="num">Citra</th><th class="num">Kotak</th><th class="num">Hatchback</th><th>Kegunaan</th></tr></thead>
+        <tbody>
+          <tr><td>Train</td><td class="num">7.014</td><td class="num">7.014</td><td class="num">590</td><td>Pelatihan bobot</td></tr>
+          <tr><td>Valid</td><td class="num">1.999</td><td class="num">1.999</td><td class="num">166</td><td>Early-stopping & pemilihan epoch</td></tr>
+          <tr><td>Test</td><td class="num">987</td><td class="num">987</td><td class="num">81</td><td>Evaluasi final (sekali pakai)</td></tr>
+          <tr style="font-weight:700"><td>Total</td><td class="num">9.999</td><td class="num">9.999</td><td class="num">837</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <strong>Anti-leakage:</strong> pembagian dilakukan per-citra oleh penyedia dataset
+      (bukan per-kotak), sehingga tidak ada citra yang muncul di dua split sekaligus —
+      diverifikasi ulang dengan pencocokan nama file train/valid/test (0 duplikat).
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Distribusi Kelas</h2>
+    <figure>
+      <img src="assets/img/distribusi_kelas.png" alt="Distribusi kelas pada tiap split" loading="lazy">
+      <figcaption>Gambar 3.1 — Jumlah citra per gaya bodi pada train (biru), valid (jingga), test (hijau)</figcaption>
+    </figure>
+    <div class="note" style="margin-top:16px">
+      Distribusi relatif seimbang antar kelas — <strong>Hatchback</strong> berada di posisi
+      menengah (590 citra train), sehingga kinerjanya yang rendah bukan akibat kekurangan data,
+      melainkan <strong>tingkat kemiripan visual</strong> dengan gaya bodi lain.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Contoh Citra dengan Kotak Label</h2>
+    <figure>
+      <img src="assets/img/samples_bbox.png" alt="Contoh citra berlabel" loading="lazy">
+      <figcaption>Gambar 3.2 — Sampel citra test dengan kotak pembatas (dibuat ulang secara programatik dari label asli)</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>Alur & Arsitektur (Diagram Sendiri)</h2>
+    <div class="grid grid-2">
+      <figure>
+        <img src="assets/img/diagram_alur_sistem.png" alt="Diagram alur sistem" loading="lazy">
+        <figcaption>Gambar 4.2 — Alur sistem end-to-end: data → augmentasi → YOLOv8n → NMS → metrik</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/diagram_arsitektur_yolov8.png" alt="Arsitektur YOLOv8n" loading="lazy">
+        <figcaption>Gambar 4.3 — Arsitektur YOLOv8n (Backbone–Neck–Head) dan ukuran tensor per tahap</figcaption>
+      </figure>
+    </div>
+    <p class="sub" style="margin-top:12px;color:var(--muted);font-size:.88rem">
+      Kedua diagram dibuat sendiri (bukan cuplikan pihak lain), sesuai ketentuan tugas.
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Tugas Kecerdasan Buatan TIF701 · Topik 10 · Deteksi Objek Kendaraan · Model: YOLOv8n (Ultralytics) ·
+  Dataset: Vehicle Body Style (CC BY 4.0)
+</footer>
+
+</body>
+</html>

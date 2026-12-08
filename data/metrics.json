@@ -1,0 +1,25 @@
+{
+  "main": {
+    "label": "yolov8n (pretrained)",
+    "precision": 0.8131,
+    "recall": 0.8383,
+    "map50": 0.8846,
+    "map5095": 0.8747
+  },
+  "baseline": {
+    "label": "yolov8n (scratch)",
+    "precision": 0.706,
+    "recall": 0.7365,
+    "map50": 0.7676,
+    "map5095": 0.7533
+  },
+  "info": {
+    "epochs": 50,
+    "imgsz": 640,
+    "batch": 16,
+    "optimizer": "SGD",
+    "test_images": 987,
+    "train_images": 7014,
+    "valid_images": 1999
+  }
+}

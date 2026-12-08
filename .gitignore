@@ -1,0 +1,17 @@
+# Dataset besar & arsip (unduh ulang dari Roboflow / buat ulang dari notebook)
+vehicle_body_style/
+Hatchback/
+*.zip
+yolov8n.pt
+
+# Hasil run lokal (replikasi sudah ada di assets/, data/, model/)
+outputs/
+
+# Python / notebook
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db

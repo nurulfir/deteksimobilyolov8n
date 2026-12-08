@@ -1,0 +1,98 @@
+[
+  {
+    "class": "Convertible",
+    "precision": 0.8807,
+    "recall": 0.9012,
+    "map50": 0.9437,
+    "map5095": 0.9355,
+    "focus": false
+  },
+  {
+    "class": "Crossover",
+    "precision": 0.8578,
+    "recall": 0.8519,
+    "map50": 0.9257,
+    "map5095": 0.9089,
+    "focus": false
+  },
+  {
+    "class": "Fastback",
+    "precision": 0.728,
+    "recall": 0.7833,
+    "map50": 0.8574,
+    "map5095": 0.8525,
+    "focus": false
+  },
+  {
+    "class": "Hardtop Convertible",
+    "precision": 0.7698,
+    "recall": 0.7962,
+    "map50": 0.8691,
+    "map5095": 0.8511,
+    "focus": false
+  },
+  {
+    "class": "Hatchback",
+    "precision": 0.6857,
+    "recall": 0.5926,
+    "map50": 0.7162,
+    "map5095": 0.7089,
+    "focus": true
+  },
+  {
+    "class": "MPV",
+    "precision": 0.8431,
+    "recall": 0.8295,
+    "map50": 0.8976,
+    "map5095": 0.8949,
+    "focus": false
+  },
+  {
+    "class": "Minibus",
+    "precision": 0.8847,
+    "recall": 0.9524,
+    "map50": 0.957,
+    "map5095": 0.9446,
+    "focus": false
+  },
+  {
+    "class": "Pickup Truck",
+    "precision": 0.9876,
+    "recall": 0.9405,
+    "map50": 0.9976,
+    "map5095": 0.9846,
+    "focus": false
+  },
+  {
+    "class": "SUV",
+    "precision": 0.7808,
+    "recall": 0.9012,
+    "map50": 0.8746,
+    "map5095": 0.8625,
+    "focus": false
+  },
+  {
+    "class": "Sedan",
+    "precision": 0.7352,
+    "recall": 0.7237,
+    "map50": 0.7602,
+    "map5095": 0.7576,
+    "focus": false
+  },
+  {
+    "class": "Sports",
+    "precision": 0.7801,
+    "recall": 0.8121,
+    "map50": 0.8563,
+    "map5095": 0.8456,
+    "focus": false
+  },
+  {
+    "class": "Wagon",
+    "precision": 0.8238,
+    "recall": 0.9756,
+    "map50": 0.9601,
+    "map5095": 0.9496,
+    "focus": false
+  }
+]

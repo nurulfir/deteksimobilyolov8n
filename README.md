@@ -3,9 +3,9 @@
 
 | | |
 |---|---|
-| Anggota 1 | **[NAMA — NIM]** (pendahuluan & kajian teori) |
-| Anggota 2 | **[NAMA — NIM]** (dataset, preprocessing, EDA) |
-| Anggota 3 | **[NAMA — NIM]** (model, training, evaluasi) |
+| Anggota 1 | **[Muhammad Arif Mulyanto — 312310359]** (pendahuluan & kajian teori) |
+| Anggota 2 | **[Bayu Aji Yuwono — 312310492]** (dataset, preprocessing, EDA) |
+| Anggota 3 | **[Muhammad Nurul Firdaus — 312310495]** (model, training, evaluasi) |
 | Deadline | 21 Desember 2026 |
 
 ## 1. Ringkasan
